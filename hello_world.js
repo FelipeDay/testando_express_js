@@ -1,7 +1,5 @@
-npm install express
-
 const express = require('express');
-const app = express();
+const hello_world = express();
 const port = 3000;
 
 hello_world.use(express.json());
@@ -11,5 +9,5 @@ hello_world.get('/', (req, res) => {
 });
 
 hello_world.listen(port, () => {
-  console.log('Servidor rodando em http://localhost:${port}');
+  console.log(`Servidor rodando em http://localhost:${port}`);
 });
