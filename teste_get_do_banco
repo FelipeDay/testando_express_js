@@ -1,0 +1,19 @@
+tabela_de_usuarios.get('/unidade_fatec', async (req, res) => {
+  try  {
+    const id_unidades = await bancoDeDados.tabela('unidade_fatec').buscarTodos();
+
+    res.json(unidade_fatec);
+  } catch (erro)  {
+    res.status(500).send("Erro ao buscar no banco");
+  }
+});
+
+tabela_de_produtos.get('/unidade_fatec', async (req, res) => {
+  try  {
+    const produtos = await bancoDeDados.tabela('unidade_fatec').buscarTodos();
+
+    res.json(unidade_fatec);
+  } catch (erro)  {
+    res.status(500).send("Erro ao buscar no banco");
+  }
+});
