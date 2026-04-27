@@ -1,6 +1,12 @@
 tabela_de_usuarios.get('/unidade_fatec', async (req, res) => {
   try  {
-    const id_unidades = await bancoDeDados.tabela('unidade_fatec').buscarTodos();
+
+    const { ordem } = req.query; 
+    const direcao = ordem === 'desc' ? 'desc' : 'asc';
+
+    const id_unidades = await bancoDeDados
+    .tabela('unidade_fatec').buscarTodos()
+    .orderBy('id', direcao);
 
     res.json(unidade_fatec);
   } catch (erro)  {
@@ -10,7 +16,14 @@ tabela_de_usuarios.get('/unidade_fatec', async (req, res) => {
 
 tabela_de_produtos.get('/unidade_fatec', async (req, res) => {
   try  {
-    const produtos = await bancoDeDados.tabela('unidade_fatec').buscarTodos();
+
+    const { ordem } = req.query; 
+    const direcao = ordem === 'desc' ? 'desc' : 'asc';
+
+    const produtos = await bancoDeDados
+    .tabela('unidade_fatec')
+    .buscarTodos()
+    .ordeyBy('nome_do_produto', direcao);
 
     res.json(unidade_fatec);
   } catch (erro)  {
